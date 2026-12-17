@@ -57,3 +57,86 @@ class Kisi:
 
     def __str__(self):
         return self.tam_ad
+
+
+class Calisan(Kisi):
+    """Kisi sınıfından türeyen bir departmana bağlı çalışan"""
+
+    def __init__(self, ad, soyad, telefon="", departman_id=None, id=None, departman_adi=""):
+        super().__init__(ad, soyad, telefon)
+        if departman_id is None:
+            raise DogrulamaHatasi("Lütfen bir departman seçiniz")
+        self.departman_id=departman_id
+        self.departman_adi=departman_adi
+        self.id=id
+
+    def __str__(self):
+        return f"{self.tam_ad} ({self.departman_adi})"
+
+
+class Departman:
+
+    def __init__(self, ad, id=None):
+        self.ad=ad
+        self.id=id
+
+    @property
+    def ad(self):
+        return self._ad
+
+    @ad.setter
+    def ad(self, deger):
+        if deger is None:
+            deger=""
+        deger=deger.strip()
+        if len(deger)<2:
+            raise DogrulamaHatasi("Departman adı en az 2 karakter olmalı")
+        self._ad=deger
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
