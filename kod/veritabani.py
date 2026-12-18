@@ -1,3 +1,4 @@
+"""Tüm SQL işlemlerinin toplandığı veri tabanı erişim sınıfı."""
 import sqlite3
 
 SEMA = """
@@ -40,8 +41,7 @@ class VeriTabani:
         self.baglanti.executescript(SEMA)
         self._ornek_veri()
 
-
-
+    # ---------- yardımcılar ----------
     def _calistir(self, sql, parametreler=()):
         with self.baglanti:
             return self.baglanti.execute(sql, parametreler)
@@ -71,8 +71,7 @@ class VeriTabani:
                  ("Mehmet", "Kaya", "05337654321", 2),
                  ("Elif", "Demir", "", 3)])
 
-# departmanlar
-
+    # ---------- departmanlar ----------
     def departman_ekle(self, ad):
         return self._calistir("INSERT INTO departmanlar (ad) VALUES (?)", (ad,)).lastrowid
 
@@ -85,8 +84,7 @@ class VeriTabani:
     def departman_sil(self, id):
         self._calistir("DELETE FROM departmanlar WHERE id = ?", (id,))
 
-# çalışanlar
-
+    # ---------- çalışanlar ----------
     def calisan_ekle(self, ad, soyad, telefon, departman_id):
         return self._calistir(
             "INSERT INTO calisanlar (ad, soyad, telefon, departman_id) VALUES (?,?,?,?)",
@@ -106,8 +104,7 @@ class VeriTabani:
     def calisan_sil(self, id):
         self._calistir("DELETE FROM calisanlar WHERE id = ?", (id,))
 
-# vardiya tipleri
-
+    # ---------- vardiya tipleri ----------
     def tip_ekle(self, ad, baslangic, bitis):
         return self._calistir(
             "INSERT INTO vardiya_tipleri (ad, baslangic, bitis) VALUES (?,?,?)",
@@ -124,8 +121,7 @@ class VeriTabani:
     def tip_sil(self, id):
         self._calistir("DELETE FROM vardiya_tipleri WHERE id = ?", (id,))
 
-# atamalar
-
+    # ---------- atamalar ----------
     def atamalari_getir(self, baslangic_iso, bitis_iso):
         return self._getir(
             "SELECT * FROM atamalar WHERE tarih BETWEEN ? AND ?",
