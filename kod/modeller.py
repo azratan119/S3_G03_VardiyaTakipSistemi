@@ -94,6 +94,84 @@ class Departman:
         self._ad=deger
 
 
+class VardiyaTipi:
+    """Seçilebilir vardiya ad + başlangıç/bitiş saati (ss:dd)"""
+
+    def __init__(self, ad, baslangic, bitis, id=None):
+        self.ad=ad
+        self.baslangic=baslangic
+        self.bitis=bitis
+        self.id=id
+
+    @property
+    def ad(self):
+        return self._ad
+
+    @ad.setter
+    def ad(self, deger):
+        if deger is None:
+            deger=""
+        deger=deger.strip()
+        if deger=="":
+            raise DogrulamaHatasi("Vardiya adı boş olamaz")
+        self._ad=deger
+
+    def _saat_dogrula(self, deger, alan):
+        mesaj=f"{alan} ss:dd biçiminde olmalıdır (örneğin 08:00)"
+        if deger is None:
+            raise DogrulamaHatasi(mesaj)
+        parcalar=deger.split(":")
+        if len(parcalar)!=2 :
+            raise DogrulamaHatasi(mesaj)
+        saat=parcalar[0]
+        dakika=parcalar[1]
+        if len(saat)!= 2 or len(dakika)!= 2:
+            raise DogrulamaHatasi(mesaj)
+        if not saat.isdigit() or not dakika.isdigit():
+            raise DogrulamaHatasi(mesaj)
+        if int(saat)>23 or int(dakika)>59:
+            raise DogrulamaHatasi(mesaj)
+        return deger
+
+    @property
+    def baslangic(self):
+        return self._baslangic
+
+    @baslangic.setter
+    def baslangic(self, deger):
+        self._baslangic=self._saat_dogrula(deger, "Başlangıç saati")
+
+    @property
+    def bitis(self):
+        return self._bitis
+
+    @bitis.setter
+    def bitis(self, deger):
+        self._bitis=self._saat_dogrula(deger, "Bitiş saati")
+        if self._bitis==self._baslangic:
+            raise DogrulamaHatasi("Başlangıç ve bitiş saati aynı olamaz")
+
+    def _dakika(self, saat):
+        parcalar=saat.split(":")
+        return int(parcalar[0]) * 60 + int(parcalar[1])
+
+    @property
+    def sure_saat(self):
+        """bitiş <= başlangıç ise vardiya süresi(saat) ertesi güne taşar"""
+        fark=self._dakika(self.bitis) - self._dakika(self.baslangic)
+        if fark<=0:
+            fark+= 24*60
+        return fark/60
+
+    @property
+    def etiket(self):
+        return f"{self.ad} ({self.baslangic}-{self.bitis})"
+
+    def __str__(self):
+        return self.etiket
+
+
+
 
 
 
