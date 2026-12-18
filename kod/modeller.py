@@ -171,6 +171,21 @@ class VardiyaTipi:
         return self.etiket
 
 
+class Atama:
+    """bir çalışanın belirli bir güne atanmış vardiyası"""
+
+    def __init__(self, calisan_id, vardiya_tipi_id, tarih, id=None):
+        if tarih is None:
+            raise DogrulamaHatasi("Tarih geçersiz")
+        self.calisan_id=calisan_id
+        self.vardiya_tipi_id=vardiya_tipi_id
+        self.tarih=tarih
+        self.id=id
+
+    @property
+    def tarih_iso(self):
+        return self.tarih.isoformat()
+
 
 
 
