@@ -1,4 +1,4 @@
-"""Model / iş mantığı sınıfları (OOP katmanı)."""
+
 
 
 class DogrulamaHatasi(ValueError):
@@ -18,10 +18,10 @@ class Kisi:
             deger = ""
         deger = deger.strip()
         if len(deger) < 2:
-            raise DogrulamaHatasi(f"{alan} en az 2 karakter olmalıdır.")
+            raise DogrulamaHatasi(f"{alan} en az 2 karakter olmalıdır")
         for karakter in deger:
             if not (karakter.isalpha() or karakter in " '-"):
-                raise DogrulamaHatasi(f"{alan} yalnızca harf içermelidir.")
+                raise DogrulamaHatasi(f"{alan} yalnızca harf içermelidir")
         return deger
 
     @property
@@ -52,7 +52,7 @@ class Kisi:
             deger = deger.replace(karakter, "")
         if deger != "":
             if not deger.isdigit() or len(deger) < 10 or len(deger) > 11:
-                raise DogrulamaHatasi("Telefon 10-11 haneli rakamlardan oluşmalıdır.")
+                raise DogrulamaHatasi("Telefon numaraso 10-11 haneli olmalıdır")
         self._telefon = deger
 
     @property
@@ -70,7 +70,7 @@ class Calisan(Kisi):
                  id=None, departman_adi=""):
         super().__init__(ad, soyad, telefon)
         if departman_id is None:
-            raise DogrulamaHatasi("Lütfen bir departman seçiniz.")
+            raise DogrulamaHatasi("Lütfen bir departman seçiniz")
         self.departman_id = departman_id
         self.departman_adi = departman_adi
         self.id = id
@@ -94,12 +94,12 @@ class Departman:
             deger = ""
         deger = deger.strip()
         if len(deger) < 2:
-            raise DogrulamaHatasi("Departman adı en az 2 karakter olmalıdır.")
+            raise DogrulamaHatasi("Departman adı en az 2 karakter olmalıdır")
         self._ad = deger
 
 
 class VardiyaTipi:
-    """Seçilebilir vardiya: ad + başlangıç/bitiş saati (SS:DD)."""
+    """Seçilebilir vardiya: ad + başlangıç/bitiş saati (ss:dd)"""
 
     def __init__(self, ad, baslangic, bitis, id=None):
         self.ad = ad
@@ -117,11 +117,11 @@ class VardiyaTipi:
             deger = ""
         deger = deger.strip()
         if deger == "":
-            raise DogrulamaHatasi("Vardiya adı boş olamaz.")
+            raise DogrulamaHatasi("Vardiya adı boş olamaz")
         self._ad = deger
 
     def _saat_dogrula(self, deger, alan):
-        mesaj = f"{alan} SS:DD biçiminde olmalıdır (örn. 08:00)."
+        mesaj = f"{alan} ss:dd biçiminde olmalıdır (örneğin 08:00)"
         if deger is None:
             raise DogrulamaHatasi(mesaj)
         parcalar = deger.split(":")
@@ -152,9 +152,8 @@ class VardiyaTipi:
     @bitis.setter
     def bitis(self, deger):
         self._bitis = self._saat_dogrula(deger, "Bitiş saati")
-        # __init__ içinde önce baslangic atandığı için _baslangic burada vardır
         if self._bitis == self._baslangic:
-            raise DogrulamaHatasi("Başlangıç ve bitiş saati aynı olamaz.")
+            raise DogrulamaHatasi("Başlangıç ve bitiş saati aynı olamaz")
 
     def _dakika(self, saat):
         parcalar = saat.split(":")
@@ -162,7 +161,7 @@ class VardiyaTipi:
 
     @property
     def sure_saat(self):
-        """Vardiya süresi (saat). Bitiş <= başlangıç ise ertesi güne taşar."""
+        """Vardiya süresi (saat). Bitiş <= başlangıç ise ertesi güne taşar"""
         fark = self._dakika(self.bitis) - self._dakika(self.baslangic)
         if fark <= 0:
             fark += 24 * 60
@@ -177,11 +176,11 @@ class VardiyaTipi:
 
 
 class Atama:
-    """Bir çalışanın belirli bir güne atanmış vardiyası."""
+    """Bir çalışanın belirli bir güne atanmış vardiyası"""
 
     def __init__(self, calisan_id, vardiya_tipi_id, tarih, id=None):
         if tarih is None:
-            raise DogrulamaHatasi("Tarih geçersiz.")
+            raise DogrulamaHatasi("Tarih geçersiz")
         self.calisan_id = calisan_id
         self.vardiya_tipi_id = vardiya_tipi_id
         self.tarih = tarih
