@@ -45,3 +45,16 @@ GitHub depo bağlantısı: https://github.com/azratan119/S3_G03_VardiyaTakipSist
 4 tablo: `departmanlar`, `calisanlar`, `vardiya_tipleri`, `atamalar`
 (`calisanlar.departman_id → departmanlar`, `atamalar.calisan_id → calisanlar`,
 `atamalar.vardiya_tipi_id → vardiya_tipleri`). Ayrıntı: `veritabani.sql`.
+
+## Yapay Zekâ Kullanım Beyanı
+
+Bu projede yapay zekâ (YZ) araçları, ders yönergesindeki kurallara uygun olarak aşağıdaki şekilde kullanılmıştır.
+
+| Katman | YZ kullanımı | Açıklama |
+|---|---|---|
+| Arayüz (GUI) — `gui_*.py` | Kullanıldı | Pencere yerleşimi, widget'lar ve arayüz kodunun hazırlanmasında YZ'den yararlanıldı. |
+| Python OOP iş mantığı — `modeller.py`, `servis.py` | **Kullanılmadı** | Sınıflar, metotlar, kalıtım, veri doğrulama ve iş kuralları tamamen grup üyeleri tarafından yazıldı. Bu dosyalarda kod üretimi, kod tamamlama (Copilot dahil) ve hata ayıklama için YZ kullanılmadı. |
+| Veri tabanı — `veritabani.py` | Destek alındı | YZ'den şu konularda yardım alındı: [örn. tablo şeması ve yabancı anahtar kısıtları, `ON CONFLICT` sorgusu, SQL sözdizimi hataları]. |
+| Dokümantasyon | Kullanıldı | UML sınıf diyagramı, proje sunumu ve README metninin hazırlanmasında YZ'den yararlanıldı. İçerikler kodla karşılaştırılarak kontrol edildi. |
+
+Kullanılan araç: Claude Opus 5.5
